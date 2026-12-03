@@ -319,6 +319,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .summary__note { display: flex; gap: 7px; align-items: flex-start; margin-top: 14px; font-size: 11px; color: var(--muted); line-height: 1.5; }
 .summary__note svg { flex: none; margin-top: 1px; }
 .back-link { display: block; text-align: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.mobile-price-bar { display: none; }
 .back-link:hover { color: var(--navy); }
 
 /* Shared pages */
@@ -545,7 +546,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 32px); }
   .hero__actions .btn, .builder-nav .btn { flex: 1; }
-  .item-grid, .form-grid, .method-grid, .tenure-grid, .home-sizes, .tier-grid { grid-template-columns: 1fr; }
+  .item-grid, .form-grid, .method-grid, .tenure-grid, .tier-grid { grid-template-columns: 1fr; }
+  .home-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stepper__text { display: none; }
+  .stepper__item button { justify-content: center; padding: 8px 0; }
+  .stepper__dot { width: 30px; height: 30px; }
+  .build-page { padding-bottom: 110px; }
+  .mobile-price-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: white; border-top: 1px solid var(--line);
+    padding: 10px 16px; box-shadow: 0 -8px 24px rgba(24,33,70,.1);
+  }
+  .mobile-price-bar__info span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .mobile-price-bar__info strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; color: var(--navy); }
+  .mobile-price-bar__info small { display: block; font-size: 10px; color: #16735F; font-weight: 700; }
   .locked-card { flex-wrap: wrap; }
   .locked-card .btn { margin-left: 0; }
   .stepper { gap: 2px; }

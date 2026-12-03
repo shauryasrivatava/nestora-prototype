@@ -225,6 +225,21 @@ export default function Build() {
           <PriceSummary cta={step === 4 ? 'Add to cart' : null} onCTA={() => navigate('/cart')} />
         </div>
       </div>
+
+      <div className="mobile-price-bar">
+        <div className="mobile-price-bar__info">
+          <span>Monthly package</span>
+          <strong>{pricing.empty ? '—' : formatINR(pricing.total)}</strong>
+          <small>{pricing.empty ? 'Add items to see your price' : `Saving ${formatINR(pricing.totalSavings)}/month`}</small>
+        </div>
+        <button
+          className="btn btn--primary btn--small"
+          onClick={next}
+          disabled={(step === 0 && !selection.home) || (step === 4 && pricing.empty)}
+        >
+          {step === 4 ? 'Add to cart' : 'Continue'} <ArrowRight size={15} />
+        </button>
+      </div>
     </div>
   );
 }
