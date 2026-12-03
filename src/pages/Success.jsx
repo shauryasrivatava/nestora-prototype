@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Check, MapPin, PackageCheck } from 'lucide-react';
 import { CITY, GROUP_LABELS } from '../data/catalog';
 import { useSubscription } from '../context/SubscriptionContext';
-import { formatINR, ITEM_MAP } from '../lib/pricing';
+import { formatINR, selectionToItems } from '../lib/pricing';
+import SmartImage from '../components/SmartImage';
 
 const billDate = new Date(Date.now() + 30 * 86400000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
@@ -19,7 +20,7 @@ export default function Success() {
     );
   }
 
-  const items = Object.values(member.selection).map((id) => ITEM_MAP[id]).filter(Boolean);
+  const items = selectionToItems(member.selection);
 
   return (
     <div className="success-page shell">
@@ -40,7 +41,7 @@ export default function Success() {
           <h2>Your package</h2>
           <ul className="success-items">
             {items.map((item) => (
-              <li key={item.id}><img src={item.image} alt="" /><div><strong>{item.name}</strong><span>{GROUP_LABELS[item.group]}</span></div><span>{formatINR(item.price)}</span></li>
+              <li key={item.id}><SmartImage src={item.image} fallback={item.fallback} alt="" /><div><strong>{item.name}</strong><span>{GROUP_LABELS[item.group]}</span></div><span>{formatINR(item.price)}</span></li>
             ))}
           </ul>
         </section>

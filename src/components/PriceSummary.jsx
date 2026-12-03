@@ -4,7 +4,7 @@ import { formatINR } from '../lib/pricing';
 
 export default function PriceSummary({ cta, onCTA, compact = false }) {
   const { pricing } = useSubscription();
-  const { items, subtotal, bundleRate, bundleSavings, tenureRate, tenureSavings, total, totalSavings, deposit, empty } = pricing;
+  const { items, subtotal, categoryCount, bundleRate, bundleSavings, tenureRate, tenureSavings, total, totalSavings, deposit, empty } = pricing;
 
   return (
     <aside className={`summary ${compact ? 'summary--compact' : ''}`}>
@@ -33,6 +33,7 @@ export default function PriceSummary({ cta, onCTA, compact = false }) {
 
           <div className="summary__lines">
             <div className="summary__line"><span>Rent separately</span><strong>{formatINR(subtotal)}</strong></div>
+            <div className="summary__line"><span>Categories bundled</span><strong>{categoryCount} of 5</strong></div>
             {bundleSavings > 0 && (
               <div className="summary__line summary__line--save">
                 <span>Bundle discount ({Math.round(bundleRate * 100)}%)</span>

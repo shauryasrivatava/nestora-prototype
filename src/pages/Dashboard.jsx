@@ -5,16 +5,15 @@ import {
 } from 'lucide-react';
 import { CITY, GROUP_LABELS } from '../data/catalog';
 import { useSubscription } from '../context/SubscriptionContext';
-import { formatINR, ITEM_MAP } from '../lib/pricing';
+import { formatINR, selectionToItems } from '../lib/pricing';
+import SmartImage from '../components/SmartImage';
 
 const months = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
 
 export default function Dashboard() {
   const { member, pricing, locality } = useSubscription();
   const name = member?.name?.split(' ')[0] || 'Alex';
-  const items = member
-    ? Object.values(member.selection).map((id) => ITEM_MAP[id]).filter(Boolean)
-    : pricing.items;
+  const items = member ? selectionToItems(member.selection) : pricing.items;
   const total = member?.total ?? pricing.total;
   const savings = member?.savings ?? pricing.totalSavings;
   const activeLocality = member?.locality ?? locality;
@@ -45,7 +44,7 @@ export default function Dashboard() {
           <div className="active-items">
             {items.length ? items.map((item) => (
               <div className="active-item" key={item.id}>
-                <img src={item.image} alt="" />
+                <SmartImage src={item.image} fallback={item.fallback} alt="" />
                 <div><strong>{item.name}</strong><span>{GROUP_LABELS[item.group]}</span></div>
                 <Link to="/build" aria-label={`Change ${item.name}`}><RefreshCw size={15} /></Link>
               </div>

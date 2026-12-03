@@ -4,6 +4,7 @@ import { CITY, GROUP_LABELS, TENURES } from '../data/catalog';
 import { useSubscription } from '../context/SubscriptionContext';
 import { formatINR } from '../lib/pricing';
 import PriceSummary from '../components/PriceSummary';
+import SmartImage from '../components/SmartImage';
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -34,7 +35,7 @@ export default function Cart() {
             <ul className="cart-list">
               {pricing.items.map((item) => (
                 <li key={item.id}>
-                  <img src={item.image} alt="" />
+                  <SmartImage src={item.image} fallback={item.fallback} alt="" />
                   <div className="cart-list__info"><strong>{item.name}</strong><span>{GROUP_LABELS[item.group]} · {formatINR(item.price)}/month alone</span></div>
                   <button onClick={() => selectItem(item.group, item.id)} aria-label={`Remove ${item.name}`}><Minus size={16} /> Remove</button>
                 </li>

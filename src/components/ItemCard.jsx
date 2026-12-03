@@ -1,11 +1,12 @@
 import { Check, Plus } from 'lucide-react';
 import { formatINR } from '../lib/pricing';
+import SmartImage from './SmartImage';
 
 export default function ItemCard({ item, selected, onSelect }) {
   return (
     <article className={`item-card ${selected ? 'is-selected' : ''}`}>
       <div className="item-card__media">
-        <img src={item.image} alt="" loading="lazy" />
+        <SmartImage src={item.image} fallback={item.fallback} alt="" />
         {item.badge && <span className="item-card__badge">{item.badge}</span>}
       </div>
       <div className="item-card__body">

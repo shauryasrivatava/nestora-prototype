@@ -1,6 +1,6 @@
-import { ITEMS, TENURES } from '../data/catalog';
+import { homeItem, ITEM_MAP, TENURES } from '../data/catalog';
 
-export const ITEM_MAP = Object.fromEntries(ITEMS.map((item) => [item.id, item]));
+export { ITEM_MAP } from '../data/catalog';
 
 export const formatINR = (value) => `₹${Math.round(value).toLocaleString('en-IN')}`;
 
@@ -10,12 +10,25 @@ export const EMPTY_SELECTION = {
   laptop: null,
   bike: null,
   car: null,
+  addons: [],
 };
 
 export function selectionToItems(selection) {
-  return Object.values(selection)
-    .map((id) => ITEM_MAP[id])
-    .filter(Boolean);
+  const items = [];
+  const home = homeItem(selection.home);
+  if (home) items.push(home);
+
+  ['phone', 'laptop', 'bike', 'car'].forEach((group) => {
+    const item = ITEM_MAP[selection[group]];
+    if (item) items.push(item);
+  });
+
+  (selection.addons || []).forEach((id) => {
+    const item = ITEM_MAP[id];
+    if (item) items.push(item);
+  });
+
+  return items;
 }
 
 export function calculatePricing(selection, tenureMonths = 12) {
@@ -24,7 +37,7 @@ export function calculatePricing(selection, tenureMonths = 12) {
   const categories = new Set(items.map((item) => item.category));
   const categoryCount = categories.size;
 
-  const bundleRate = { 1: 0, 2: 0.1, 3: 0.15, 4: 0.2 }[categoryCount] ?? 0;
+  const bundleRate = { 1: 0, 2: 0.1, 3: 0.15, 4: 0.2, 5: 0.22 }[categoryCount] ?? 0;
   const tenure = TENURES.find((t) => t.months === tenureMonths) ?? TENURES[1];
 
   const bundleSavings = Math.round(subtotal * bundleRate);
