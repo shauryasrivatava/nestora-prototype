@@ -5,6 +5,10 @@ A clickable React prototype for a subscription that bundles a furnished flat, ph
 > Bengaluru · Young professionals · Investor demo
 > All data and pricing are illustrative. No real payments or backend.
 
+**Live demo:** https://shauryasrivatava.github.io/nestora-prototype/
+
+Every push to `master` rebuilds and redeploys via `.github/workflows/deploy.yml`.
+
 ## What's in the demo
 
 - **Homes:** 1BHK–5BHK with Essential / Comfort / Premium / Luxury furniture tiers
