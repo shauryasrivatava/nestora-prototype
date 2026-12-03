@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Illustration of a scooter">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6F3EC"/><stop offset="1" stop-color="#DDE3F0"/></linearGradient><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8FBBA3"/><stop offset="1" stop-color="#5E9077"/></linearGradient></defs>
+<rect width="600" height="360" rx="28" fill="url(#bg)"/>
+<ellipse cx="300" cy="292" rx="200" ry="18" fill="#B9C2D6" opacity=".5"/>
+<path d="M158 196h118c30 0 48-14 62-38l22-38h62c12 0 20 8 20 20v58l38 10c16 4 26 16 26 32v22H166c-16 0-26-10-26-26v-24c0-8 6-16 18-16z" fill="url(#body)"/>
+<path d="M306 176c8-16 18-30 30-42h52c10 0 16 8 16 18v24z" fill="#3D4E77"/>
+<rect x="138" y="186" width="28" height="18" rx="5" fill="#FFE0A3"/>
+<path d="M222 196c-10-34-6-62 12-84h84" fill="none" stroke="#3B4763" stroke-width="12" stroke-linecap="round"/>
+<rect x="300" y="102" width="70" height="14" rx="7" fill="#2C3550"/>
+<circle cx="176" cy="280" r="36" fill="#2C3550"/><circle cx="176" cy="280" r="17" fill="#AEB9CB"/>
+<circle cx="434" cy="280" r="36" fill="#2C3550"/><circle cx="434" cy="280" r="17" fill="#AEB9CB"/>
+<path d="M420 246h34c8 0 14 6 14 14v6h-48z" fill="#4E7B66"/>
+</svg>

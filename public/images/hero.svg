@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Illustration of a bright furnished apartment">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FAF7F1"/><stop offset="1" stop-color="#E4E8F3"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE6C4"/><stop offset="1" stop-color="#BBD6EF"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EDE2D2"/><stop offset="1" stop-color="#DCCDB8"/></linearGradient>
+<linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#44569A"/><stop offset="1" stop-color="#2F3E78"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#wall)"/>
+<rect x="735" y="60" width="405" height="340" rx="16" fill="#FFFFFF"/>
+<rect x="751" y="76" width="373" height="308" rx="8" fill="url(#sky)"/>
+<circle cx="1010" cy="168" r="44" fill="#FFD58C" opacity=".92"/>
+<path d="M760 300c50-26 92-8 132-24 36-14 70-10 100 8l132 0v92H760z" fill="#FFFFFF" opacity=".35"/>
+<path d="M751 76h373v308H751z" fill="#FFFFFF" opacity=".08"/>
+<path d="M735 400h405v340H735z" fill="#FFF3DC" opacity=".22"/>
+<path d="M0 470h1200v205H0z" fill="url(#floor)"/>
+<ellipse cx="430" cy="596" rx="330" ry="58" fill="#CFC7DF" opacity=".55"/>
+<rect x="232" y="372" width="372" height="130" rx="26" fill="url(#sofa)"/>
+<rect x="214" y="404" width="76" height="132" rx="24" fill="#3A4A8C"/>
+<rect x="546" y="404" width="76" height="132" rx="24" fill="#3A4A8C"/>
+<rect x="270" y="352" width="110" height="62" rx="18" fill="#6C7CB8"/>
+<rect x="394" y="352" width="110" height="62" rx="18" fill="#7E8CC2"/>
+<rect x="300" y="500" width="22" height="40" rx="6" fill="#8B6A4B"/>
+<rect x="514" y="500" width="22" height="40" rx="6" fill="#8B6A4B"/>
+<path d="M110 470c-6-60 8-104 38-134 14 32 14 76-2 132z" fill="#5E9C7D"/>
+<path d="M148 470c2-64 26-102 66-116-2 40-20 84-50 118z" fill="#4E8C6E"/>
+<path d="M96 472h94l-12 68h-70z" fill="#D98C6A"/>
+<rect x="640" y="446" width="196" height="14" rx="6" fill="#8B6A4B"/>
+<rect x="656" y="460" width="12" height="86" rx="5" fill="#8B6A4B"/>
+<rect x="808" y="460" width="12" height="86" rx="5" fill="#8B6A4B"/>
+<rect x="682" y="376" width="110" height="70" rx="8" fill="#28365F"/>
+<rect x="690" y="384" width="94" height="54" rx="3" fill="#9FC7D8"/>
+<path d="M674 446h126l14 12H660z" fill="#B9C3D8"/>
+<rect x="852" y="420" width="54" height="92" rx="8" fill="#2C395F"/>
+<rect x="858" y="428" width="42" height="72" rx="4" fill="#A8C9D9"/>
+<circle cx="882" cy="514" r="3" fill="#E7EEF5"/>
+<path d="M960 470h84v128h-84z" fill="#E8E0D2"/>
+<rect x="952" y="460" width="100" height="14" rx="5" fill="#D5C9B5"/>
+<circle cx="1000" cy="430" r="26" fill="#6E9C7E"/>
+<circle cx="984" cy="416" r="18" fill="#83AE8D"/>
+</svg>
